@@ -1,5 +1,5 @@
 import { createUser, HttpErpClient, loadConfig } from '@plantline/core';
-import { can, type Role } from '@plantline/shared';
+import { can, ROLES } from '@plantline/shared';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
@@ -25,7 +25,7 @@ let f: Fixtures;
 
 beforeAll(async () => {
   f = await fixtures(db);
-  for (const role of ['sales', 'viewer'] as Role[]) {
+  for (const role of ROLES.filter((r) => r !== 'admin')) {
     await createUser(db, f.admin, {
       email: `${role}@test.example`,
       name: role,
@@ -232,7 +232,7 @@ describe('authorisation matrix', () => {
   });
 
   it('allows exactly the roles that hold each permission', async () => {
-    for (const role of ['admin', 'sales', 'viewer'] as const) {
+    for (const role of ROLES) {
       const agent = await signedIn(role);
       for (const r of routes.filter((x) => x.permission)) {
         // Invalid input on purpose: an allowed caller gets past authorisation, then fails validation
