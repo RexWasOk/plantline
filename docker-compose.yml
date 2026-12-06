@@ -1,0 +1,39 @@
+# Local demo: `docker compose up --build`, then open http://localhost:3000
+# The credentials here are for your own machine only.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: plantline
+      POSTGRES_PASSWORD: plantline
+      POSTGRES_DB: plantline
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ['127.0.0.1:5432:5432']
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'plantline']
+      interval: 3s
+      retries: 20
+
+  erp-mock:
+    build: .
+    command: ['node', 'erp-mock/server.js']
+    environment:
+      ERP_API_KEY: local-erp-key
+    healthcheck:
+      disable: true
+
+  app:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ['127.0.0.1:3000:3000']
+    environment:
+      DATABASE_URL: postgres://plantline:plantline@db:5432/plantline
+      ERP_BASE_URL: http://erp-mock:4000
+      ERP_API_KEY: local-erp-key
+      JOBS_MODE: inprocess
+      DEMO_MODE: 'true'
+      COOKIE_SECURE: 'false'
+
+volumes:
+  pgdata:
