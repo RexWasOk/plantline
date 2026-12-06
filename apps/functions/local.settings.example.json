@@ -1,0 +1,10 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "DATABASE_URL": "postgres://plantline:plantline@localhost:5432/plantline",
+    "ERP_BASE_URL": "http://localhost:4000",
+    "ERP_API_KEY": "local-erp-key"
+  }
+}
