@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { AppError, type Config, type Db, type ErpClient } from '@plantline/core';
 import cookieParser from 'cookie-parser';
 import express, { type ErrorRequestHandler, type RequestHandler } from 'express';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import helmet from 'helmet';
 import { pino, type Logger } from 'pino';
 import { pinoHttp } from 'pino-http';
@@ -24,6 +24,17 @@ const csrfGuard: RequestHandler = (req, _res, next) => {
   next(new AppError(403, 'CSRF', 'Missing X-Requested-With header'));
 };
 
+/**
+ * Some proxies, Azure App Service among them, report the client as "address:port". Left in place,
+ * every new connection would count as a new client and the limits would never apply.
+ */
+export function withoutPort(address: string): string {
+  const bracketed = /^\[(.+)\](?::\d+)?$/.exec(address);
+  if (bracketed) return bracketed[1]!;
+  const v4 = /^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/.exec(address);
+  return v4 ? v4[1]! : address;
+}
+
 const limiter = (limit: number, windowMs: number, skipSuccessfulRequests = false) =>
   rateLimit({
     windowMs,
@@ -31,6 +42,9 @@ const limiter = (limit: number, windowMs: number, skipSuccessfulRequests = false
     skipSuccessfulRequests,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
+    keyGenerator: (req) => ipKeyGenerator(withoutPort(req.ip ?? '')),
+    // The port is stripped above, so the library's raw req.ip check does not apply.
+    validate: { ip: false },
     handler: (_req, _res, next) =>
       next(new AppError(429, 'RATE_LIMITED', 'Too many requests. Wait a moment and try again.')),
   });
