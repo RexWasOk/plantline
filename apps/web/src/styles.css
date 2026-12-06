@@ -455,7 +455,7 @@ th {
 tbody tr:hover {
   background: rgb(98 189 238 / 8%);
 }
-.table-wrap td > a:only-child {
+.table-wrap td > div > a:only-child {
   white-space: nowrap;
 }
 .num {
