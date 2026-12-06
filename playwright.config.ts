@@ -24,7 +24,13 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: 'http://localhost:3100', trace: 'retain-on-failure' },
+  use: {
+    baseURL: 'http://localhost:3100',
+    trace: 'retain-on-failure',
+    // The browser must agree with the server on today's date. CI machines run in UTC,
+    // which is a day behind the plant for part of every day.
+    timezoneId: 'Asia/Kolkata',
+  },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     {
