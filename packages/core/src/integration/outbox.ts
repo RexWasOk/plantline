@@ -5,7 +5,8 @@ import { audit, type Actor } from '../services/context';
 import { ErpError, type ErpClient, type ErpMessage } from './erp-client';
 
 export const MAX_ATTEMPTS = 8;
-const LEASE_SECONDS = 60;
+// Must outlast a whole batch of timeouts (20 x 5s), or a second worker would re-send in-flight events.
+const LEASE_SECONDS = 180;
 const BATCH = 20;
 
 /** Exponential backoff: 30s, 1m, 2m, 4m ... capped at one hour. */
