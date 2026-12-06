@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": ["node"] },
+  "include": [
+    "packages/*/src",
+    "packages/*/test",
+    "apps/api/src",
+    "apps/api/test",
+    "apps/functions/src",
+    "apps/functions/test",
+    "apps/erp-mock/src",
+    "e2e",
+    "*.config.ts"
+  ]
+}

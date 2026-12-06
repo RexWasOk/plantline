@@ -1,0 +1,14 @@
+{
+  "name": "@plantline/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "csv-parse": "^7.0.3",
+    "pg": "^8.23.1"
+  }
+}
