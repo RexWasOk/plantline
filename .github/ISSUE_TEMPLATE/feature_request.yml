@@ -1,0 +1,15 @@
+name: Feature request
+description: A department needs something the application does not do
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      { label: Who needs it and why, description: The role and the problem, not the solution }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: How it is done today }
+  - type: textarea
+    attributes:
+      label: Acceptance criteria
+      placeholder: 'Given ... when ... then ...'
+    validations: { required: true }

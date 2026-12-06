@@ -1,0 +1,47 @@
+name: Bug report
+description: Something behaves differently from what you expected
+labels: [bug, triage]
+body:
+  - type: input
+    attributes: { label: Summary, description: One sentence }
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Severity
+      options:
+        - 'S1: data is wrong or work is blocked, no workaround'
+        - 'S2: major function broken, workaround exists'
+        - 'S3: minor problem'
+        - 'S4: cosmetic'
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Area
+      options:
+        [
+          Sales orders,
+          Inventory,
+          Production,
+          Purchasing,
+          Planning,
+          ERP integration,
+          Sign-in and users,
+          Other,
+        ]
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Sign in as ...\n2. Open ...\n3. Click ..."
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Expected result }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Actual result }
+    validations: { required: true }
+  - type: input
+    attributes:
+      { label: Request ID, description: Shown in API error responses (x-request-id header) }
+  - type: input
+    attributes: { label: Environment, description: Browser, device, version or commit }
