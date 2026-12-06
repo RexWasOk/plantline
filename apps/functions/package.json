@@ -1,0 +1,9 @@
+{
+  "name": "@plantline/functions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@azure/functions": "^4.17.1"
+  }
+}
