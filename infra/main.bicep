@@ -180,8 +180,8 @@ resource functions 'Microsoft.Web/sites@2024-04-01' = {
           authentication: { type: 'SystemAssignedIdentity' }
         }
       }
-      // Jobs are short and safe to overlap, but the database is small: keep scale-out low.
-      scaleAndConcurrency: { maximumInstanceCount: 40, instanceMemoryMB: 2048 }
+      // Jobs are short and safe to overlap, but the small database allows only about 50 connections and each instance opens up to 3: keep scale-out low.
+      scaleAndConcurrency: { maximumInstanceCount: 2, instanceMemoryMB: 2048 }
       runtime: { name: 'node', version: '22' }
     }
     siteConfig: {
