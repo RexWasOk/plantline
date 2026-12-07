@@ -8,6 +8,22 @@ Functions, Key Vault). The demo data describes a fictional ink and coatings make
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
+## Quick start
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop) and Git.
+
+```bash
+git clone https://github.com/RexWasOk/plantline.git
+cd plantline
+docker compose up --build
+```
+
+Open <http://localhost:3000> and click a demo role (Admin, Sales, Planner, Warehouse or Viewer).
+The first build takes a few minutes. The demo data describes a fictional ink and coatings maker.
+Stop it with `Ctrl+C`, then `docker compose down`.
+
+No Docker? See [Run it](#run-it) for the Node and PostgreSQL route.
+
 ## The problem it solves
 
 In a small or mid-sized plant, sales, warehouse and production often work from separate
